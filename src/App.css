@@ -20,20 +20,62 @@ body {
 .app-header {
   background: #1a3a5c;
   color: #fff;
-  padding: 14px 24px;
+  padding: 0 24px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 52px;
 }
 
 .app-header h1 {
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ── Top nav ──────────────────────────────────────── */
+.top-nav {
+  display: flex;
+  gap: 4px;
+  height: 100%;
+  align-items: center;
+}
+
+.top-nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.top-nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.top-nav-link.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 600;
 }
 
 .app-body {
   display: flex;
   flex: 1;
   overflow: hidden;
+}
+
+/* ── JFA page body (left nav + main) ─────────────── */
+.page-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  width: 100%;
 }
 
 /* ── Left Nav ─────────────────────────────────────── */

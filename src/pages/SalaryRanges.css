@@ -1,0 +1,187 @@
+.salary-ranges-page {
+  max-width: 1100px;
+  padding: 0 4px;
+}
+
+.salary-header {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #dde1e7;
+}
+
+.salary-header h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1a3a5c;
+}
+
+/* ── Zone radio group ─────────────────────────────── */
+.zone-selector {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  background: #fff;
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 14px 20px;
+}
+
+.zone-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.zone-radio-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zone-radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1.5px solid #dde1e7;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #374151;
+  background: #f9fafb;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.zone-radio input[type='radio'] {
+  display: none;
+}
+
+.zone-radio:hover {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.zone-radio.selected {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Accordions ───────────────────────────────────── */
+.accordions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.salary-accordion {
+  background: #fff;
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.accordion-header:hover {
+  background: #f0f4f8;
+}
+
+.accordion-header.open {
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+
+.accordion-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1a3a5c;
+  flex: 1;
+}
+
+.accordion-count {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  background: #f3f4f6;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.accordion-chevron {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.accordion-body {
+  overflow-x: auto;
+}
+
+.no-data {
+  padding: 16px 18px;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+/* ── Salary table ─────────────────────────────────── */
+.salary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.salary-table thead tr {
+  background: #f1f5f9;
+}
+
+.salary-table th {
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.salary-table td {
+  padding: 9px 14px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+  white-space: nowrap;
+}
+
+.salary-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.salary-table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+.system-grade {
+  font-weight: 600;
+  color: #1a3a5c;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}
