@@ -185,3 +185,14 @@
   font-family: ui-monospace, monospace;
   font-size: 0.8rem;
 }
+
+/* ── Target row highlight ─────────────────────────── */
+.target-row td {
+  background: #fef9c3 !important;
+  border-top: 2px solid #eab308;
+  border-bottom: 2px solid #eab308;
+}
+
+.target-row .system-grade {
+  color: #854d0e;
+}

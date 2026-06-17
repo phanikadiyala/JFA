@@ -1,21 +1,20 @@
-import { useState } from 'react';
 import type { SalaryRecord } from '../data/salaryHelpers';
 
 interface SalaryAccordionProps {
   title: string;
   records: SalaryRecord[];
   columns: string[];
-  defaultOpen?: boolean;
+  open: boolean;
+  onToggle: () => void;
+  targetGrade?: string;
 }
 
-export function SalaryAccordion({ title, records, columns, defaultOpen = false }: SalaryAccordionProps) {
-  const [open, setOpen] = useState(defaultOpen);
-
+export function SalaryAccordion({ title, records, columns, open, onToggle, targetGrade }: SalaryAccordionProps) {
   return (
     <div className="salary-accordion">
       <button
         className={`accordion-header${open ? ' open' : ''}`}
-        onClick={() => setOpen((v) => !v)}
+        onClick={onToggle}
       >
         <span className="accordion-title">{title}</span>
         <span className="accordion-count">{records.length} grades</span>
@@ -36,14 +35,21 @@ export function SalaryAccordion({ title, records, columns, defaultOpen = false }
                 </tr>
               </thead>
               <tbody>
-                {records.map((rec) => (
-                  <tr key={rec['SYSTEM GRADE']}>
-                    <td className="system-grade">{rec['SYSTEM GRADE']}</td>
-                    {columns.map((col) => (
-                      <td key={col}>{(rec as unknown as Record<string, string>)[col] ?? '—'}</td>
-                    ))}
-                  </tr>
-                ))}
+                {records.map((rec) => {
+                  const isTarget = rec['SYSTEM GRADE'] === targetGrade;
+                  return (
+                    <tr
+                      key={rec['SYSTEM GRADE']}
+                      id={`grade-row-${rec['SYSTEM GRADE'].replace(/[^a-zA-Z0-9]/g, '-')}`}
+                      className={isTarget ? 'target-row' : undefined}
+                    >
+                      <td className="system-grade">{rec['SYSTEM GRADE']}</td>
+                      {columns.map((col) => (
+                        <td key={col}>{(rec as unknown as Record<string, string>)[col] ?? '—'}</td>
+                      ))}
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           )}
